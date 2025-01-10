@@ -1,0 +1,36 @@
+# Shorthands for common Nix commands
+
+default: deploy-all
+
+deploy:
+  nixos-rebuild switch --impure --flake . --use-remote-sudo
+
+deploy-home:
+  home-manager switch --flake .#nimble
+
+deploy-home-unsafe:
+  export NIXPKGS_ALLOW_INSECURE=1 && home-manager switch --flake .#nimble --impure
+
+debug:
+  nixos-rebuild switch --flake . --use-remote-sudo --show-trace --verbose
+
+update:
+  nix flake update
+
+history:
+  nix profile history --profile /nix/var/nix/profiles/system
+
+gc:
+  nix-collect-garbage --delete-older-than 7d
+  sudo nix-collect-garbage --delete-older-than 7d
+
+news:
+  home-manager news --flake .
+
+deploy-all:
+  just deploy
+  just deploy-home
+  just gc
+
+patch-flake:
+  sed -i "s#nixpkgs/nixos-unstable#$(readlink -f ~/nixpkgs)#g" ./flake.nix
