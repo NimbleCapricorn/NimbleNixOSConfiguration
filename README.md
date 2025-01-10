@@ -1,0 +1,3 @@
+# NimbleNixOSConfiguration
+
+NimbleNixOSConfiguration
