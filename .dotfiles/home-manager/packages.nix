@@ -30,6 +30,7 @@ in {
     keepassxc
     lutris
     qbittorrent
+    prowlarr
 
 
     # Jetbrains
