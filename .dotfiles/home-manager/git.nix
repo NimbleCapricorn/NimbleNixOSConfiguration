@@ -1,6 +1,6 @@
 let
-  email = "david@horvath.engineer";
-  name = "David Horvath";
+  email = "nimble.capricorn@gmail.com";
+  name = "Nimble Capricorn";
 in
 {
   programs.git = {
