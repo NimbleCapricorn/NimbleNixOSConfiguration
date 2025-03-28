@@ -25,7 +25,6 @@ in
 
     sessionVariables = {
       NIXPKGS_ALLOW_UNFREE = "1";
-      MOZ_ENABLE_WAYLAND = "1"; # Disable Wayland for Firefox until crashing is fixed
     };
 
     sessionPath = [

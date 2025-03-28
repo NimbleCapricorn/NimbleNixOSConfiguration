@@ -14,7 +14,7 @@ in {
     mumble
     anki
     space-station-14-launcher
-    filelight
+    kdePackages.filelight
     glade
     beekeeper-studio
     bitwarden-desktop
@@ -24,7 +24,7 @@ in {
     openscad
     freecad
     koboldcpp
-    zulip
+    #zulip
     ungoogled-chromium
     tuba
     keepassxc
@@ -56,6 +56,7 @@ in {
     tio
     yubikey-manager
     vlc
+    tor-browser
   ];
 
   # Terminal
