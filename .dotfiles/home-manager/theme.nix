@@ -1,23 +1,13 @@
 { pkgs, inputs, ... }:
-let
-  moreWaita = pkgs.stdenv.mkDerivation {
-    name = "MoreWaita";
-    src = inputs.more-waita;
-    installPhase = ''
-      mkdir -p $out/share/icons
-      mv * $out/share/icons
-    '';
-  };
-in
+
 {
   home = {
     packages = with pkgs; [
       font-awesome
-      papirus-icon-theme
       fira-code
       adw-gtk3
       nerd-fonts.fira-code
-      moreWaita
+      morewaita-icon-theme 
     ];
 
     file = {
@@ -37,9 +27,6 @@ in
 	    border-radius: 0;
 	  }
 	'';
-      };
-      ".local/share/icons/MoreWaita" = {
-        source = "${moreWaita}/share/icons";
       };
     };
   };

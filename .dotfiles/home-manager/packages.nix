@@ -13,7 +13,6 @@ in {
     signal-desktop
     mumble
     anki
-    space-station-14-launcher
     kdePackages.filelight
     glade
     beekeeper-studio
@@ -24,13 +23,13 @@ in {
     openscad
     freecad
     koboldcpp
-    #zulip
+    zulip
     ungoogled-chromium
     tuba
     keepassxc
     lutris
     qbittorrent
-    prowlarr
+    tor-browser
 
 
     # Jetbrains
@@ -56,7 +55,7 @@ in {
     tio
     yubikey-manager
     vlc
-    tor-browser
+    music-assistant
   ];
 
   # Terminal

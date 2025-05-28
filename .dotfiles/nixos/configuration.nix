@@ -44,6 +44,10 @@
     experimental-features = "nix-command flakes";
     auto-optimise-store = true;
   };
+  nixpkgs.config.permittedInsecurePackages = [
+      "beekeeper-studio-5.2.9"
+  ];
+  
 
   programs = {
     dconf.enable = true;
