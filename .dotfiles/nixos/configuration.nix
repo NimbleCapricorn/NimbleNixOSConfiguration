@@ -44,9 +44,11 @@
     experimental-features = "nix-command flakes";
     auto-optimise-store = true;
   };
+  
   nixpkgs.config.permittedInsecurePackages = [
-      "beekeeper-studio-5.2.9"
+      "beekeeper-studio-5.2.12"
   ];
+  
   
 
   programs = {
@@ -88,4 +90,8 @@
   services.yubikey-agent.enable = true;
 
   system.stateVersion = "23.05";
+
+  system.autoUpgrade.enable = true;
+  system.autoUpgrade.allowReboot = true;
+  
 }
