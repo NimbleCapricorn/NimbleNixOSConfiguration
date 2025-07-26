@@ -15,7 +15,7 @@ in {
     anki
     kdePackages.filelight
     glade
-    beekeeper-studio
+    #beekeeper-studio
     bitwarden-desktop
     prismlauncher
     path-of-building
@@ -56,6 +56,8 @@ in {
     yubikey-manager
     vlc
     music-assistant
+    kicad-unstable
+    freecad
   ];
 
   # Terminal
@@ -91,4 +93,6 @@ in {
     type = "Application";
     exec = "env WAYLAND_DISPLAY= obsidian --disable-gpu";
   };
+
+
 }

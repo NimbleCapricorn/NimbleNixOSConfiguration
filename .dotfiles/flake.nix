@@ -1,5 +1,5 @@
 {
-  description = "Dave's Very Basic System Config";
+  description = "Dave's Very Basic System Config With Nimble's spins on it";
 
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-unstable";
