@@ -58,6 +58,7 @@ in {
     music-assistant
     kicad-unstable
     freecad
+    lazarus
   ];
 
   # Terminal
