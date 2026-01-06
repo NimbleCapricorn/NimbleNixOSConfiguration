@@ -9,7 +9,7 @@ in {
     jellyfin-mpv-shim
     obsidian
     evince
-    onlyoffice-bin
+    onlyoffice-desktopeditors
     signal-desktop
     mumble
     anki

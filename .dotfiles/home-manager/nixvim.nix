@@ -63,9 +63,13 @@
 	  gopls.enable = true;
         };
       };
+      dap = {
+	enable = true;
+      };
       dap-go = {
 	enable = true;
       };
+    
     };
   };
 }
