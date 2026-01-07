@@ -59,6 +59,7 @@ in {
     kicad-unstable
     freecad
     lazarus
+    prowlarr
   ];
 
   # Terminal
