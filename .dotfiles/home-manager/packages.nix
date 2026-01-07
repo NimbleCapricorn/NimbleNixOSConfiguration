@@ -6,26 +6,26 @@ in {
     gimp
     inkscape
     mpv
-    jellyfin-mpv-shim
+    #jellyfin-mpv-shim
     obsidian
     evince
     onlyoffice-desktopeditors
     signal-desktop
     mumble
-    anki
+    #anki
     kdePackages.filelight
     glade
     #beekeeper-studio
     bitwarden-desktop
     prismlauncher
-    path-of-building
+    #path-of-building
     wireshark
     openscad
     freecad
     koboldcpp
     zulip
-    ungoogled-chromium
-    tuba
+    #ungoogled-chromium
+    #tuba
     keepassxc
     lutris
     qbittorrent
@@ -33,11 +33,11 @@ in {
 
 
     # Jetbrains
-    jetbrains.idea-community
+    #jetbrains.idea-community
     jetbrains.rust-rover
-    jetbrains.clion
-    jetbrains.goland
-    jetbrains.datagrip
+    #jetbrains.clion
+    #jetbrains.goland
+    #jetbrains.datagrip
     jetbrains.rider
     jetbrains.webstorm
 
@@ -59,7 +59,7 @@ in {
     kicad-unstable
     freecad
     lazarus
-    prowlarr
+    #prowlarr
   ];
 
   # Terminal
