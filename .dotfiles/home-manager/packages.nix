@@ -60,6 +60,7 @@ in {
     freecad
     lazarus
     #prowlarr
+    davinci-resolve
   ];
 
   # Terminal

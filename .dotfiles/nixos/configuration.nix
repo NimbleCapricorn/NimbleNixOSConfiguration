@@ -71,14 +71,21 @@
   ];
 
   services = {
+
     # Enable printing and network discovery
     printing.enable = true;
+
     avahi = {
       enable = true;
       nssmdns4 = true;
       openFirewall = true;
     };
-   
+
+    prowlarr = {
+    enable = true;
+    openFirewall = true;
+    };
+
   };
   virtualisation = {
     podman = {
