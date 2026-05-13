@@ -39,17 +39,13 @@
     shell = pkgs.zsh;
   };
 
-  nixpkgs.config.allowUnfree = true;
-  nix.settings = {
-    experimental-features = "nix-command flakes";
-    auto-optimise-store = true;
-  };
-  
-  nixpkgs.config.permittedInsecurePackages = [
+  nixpkgs.config = {
+    allowUnfree = true;
+
+    permittedInsecurePackages = [
       "beekeeper-studio-5.2.12"
-  ];
-  
-  
+    ];
+  };
 
   programs = {
     dconf.enable = true;

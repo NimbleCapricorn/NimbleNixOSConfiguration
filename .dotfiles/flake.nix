@@ -20,23 +20,52 @@
     username = "nimble";
     system = "x86_64-linux";
     hostname = "nimlePC";
-  in
-  {
-    nixosConfigurations."${hostname}" = nixpkgs.lib.nixosSystem {
-      specialArgs = { inherit inputs username hostname system; };
-      modules = [ ./nixos/configuration.nix ];
+
+    overlay-openldap = final: prev: {
+      openldap = prev.openldap.overrideAttrs (_: {
+        doCheck = false;
+      });
     };
 
-    homeConfigurations."${username}" = home-manager.lib.homeManagerConfiguration {
-      pkgs = import nixpkgs {
-        inherit system;
-        config.allowUnfree = true;
-      };
-      extraSpecialArgs = { inherit inputs username; };
-      modules = [
-        ./home-manager/home.nix
-        inputs.nixvim.homeManagerModules.nixvim
+    pkgs = import nixpkgs {
+      inherit system;
+
+      config.allowUnfree = true;
+
+      overlays = [
+        overlay-openldap
       ];
     };
+
+  in {
+    nixosConfigurations."${hostname}" = nixpkgs.lib.nixosSystem {
+      specialArgs = {
+        inherit inputs username hostname system;
+      };
+
+      modules = [
+        ({ ... }: {
+          nixpkgs.overlays = [
+            overlay-openldap
+          ];
+        })
+
+        ./nixos/configuration.nix
+      ];
+    };
+
+    homeConfigurations."${username}" =
+      home-manager.lib.homeManagerConfiguration {
+        inherit pkgs;
+
+        extraSpecialArgs = {
+          inherit inputs username;
+        };
+
+        modules = [
+          ./home-manager/home.nix
+          inputs.nixvim.homeManagerModules.nixvim
+        ];
+      };
   };
 }

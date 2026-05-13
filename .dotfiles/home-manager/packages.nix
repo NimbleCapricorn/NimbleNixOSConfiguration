@@ -19,9 +19,9 @@ in {
     bitwarden-desktop
     prismlauncher
     #path-of-building
-    wireshark
-    openscad
-    freecad
+    #wireshark
+    #openscad
+    #freecad
     koboldcpp
     zulip
     #ungoogled-chromium
@@ -56,9 +56,8 @@ in {
     yubikey-manager
     vlc
     music-assistant
-    kicad-unstable
-    freecad
-    lazarus
+    #kicad-unstable
+    #freecad
     #prowlarr
     davinci-resolve
   ];
@@ -96,6 +95,5 @@ in {
     type = "Application";
     exec = "env WAYLAND_DISPLAY= obsidian --disable-gpu";
   };
-
 
 }
