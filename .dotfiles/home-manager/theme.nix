@@ -10,26 +10,10 @@
       morewaita-icon-theme 
     ];
 
-    file = {
-      ".local/share/fonts" = {
-        recursive = true;
-	source = "${pkgs.nerd-fonts.fira-code}/share/fonts/truetype/NerdFonts";
-      };
-      ".fonts" = {
-        recursive = true;
-	source = "${pkgs.nerd-fonts.fira-code}/share/fonts/truetype/NerdFonts";
-      };
-      ".config/gkt-4.0/gtk.css" = {
-        text = ''
-	  window.messagedialog .response-area > button,
-	  window.dialog.message .dialog-action-area > button,
-	  .background.csd{
-	    border-radius: 0;
-	  }
-	'';
-      };
-    };
   };
+
+  # Let fontconfig find fonts installed through home.packages
+  fonts.fontconfig.enable = true;
 
   gtk = {
     enable = true;
@@ -38,6 +22,13 @@
     gtk3.extraCss = ''
       headerbar, .titlebar,
       .csd:not(.popup):not(tooltip):not(messagedialog) decoration{
+        border-radius: 0;
+      }
+    '';
+    gtk4.extraCss = ''
+      window.messagedialog .response-area > button,
+      window.dialog.message .dialog-action-area > button,
+      .background.csd{
         border-radius: 0;
       }
     '';
