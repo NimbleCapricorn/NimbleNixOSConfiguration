@@ -24,7 +24,16 @@
     pkgs = import nixpkgs {
       inherit system;
 
-      config.allowUnfree = true;
+      config = {
+        allowUnfree = true;
+        # Rider 2026.2.4 has CVE-2026-111497 and CVE-2026-114938
+        # (https://github.com/NixOS/nixpkgs/issues/590447), fixed in
+        # 2026.3.0.2. The entry only matches this exact version, so it
+        # stops applying once nixpkgs updates Rider; remove it then.
+        permittedInsecurePackages = [
+          "rider-2026.2.4"
+        ];
+      };
     };
 
   in {

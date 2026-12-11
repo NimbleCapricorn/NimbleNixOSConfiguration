@@ -8,9 +8,6 @@ deploy:
 deploy-home:
     home-manager switch --flake .#nimble
 
-deploy-home-unsafe:
-  export NIXPKGS_ALLOW_INSECURE=1 && home-manager switch --flake .#nimble --impure
-
 debug:
   nixos-rebuild switch --flake . --sudo --show-trace --verbose
 
