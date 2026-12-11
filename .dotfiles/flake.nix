@@ -21,20 +21,10 @@
     system = "x86_64-linux";
     hostname = "nimlePC";
 
-    overlay-openldap = final: prev: {
-      openldap = prev.openldap.overrideAttrs (_: {
-        doCheck = false;
-      });
-    };
-
     pkgs = import nixpkgs {
       inherit system;
 
       config.allowUnfree = true;
-
-      overlays = [
-        overlay-openldap
-      ];
     };
 
   in {
@@ -44,12 +34,6 @@
       };
 
       modules = [
-        ({ ... }: {
-          nixpkgs.overlays = [
-            overlay-openldap
-          ];
-        })
-
         ./nixos/configuration.nix
       ];
     };
