@@ -1,6 +1,4 @@
-{ pkgs, lib, ... }: let
-  autostartPrograms = [ pkgs.signal-desktop ];
-in {
+{ pkgs, lib, ... }: {
   home.packages = with pkgs; [
     # GUI
     gimp
@@ -68,24 +66,13 @@ in {
 
   programs.firefox.enable = true;
 
-  # Create autostart entries
-  home.file = builtins.listToAttrs (map
-    (pkg:
-      {
-        name = ".config/autostart/" + pkg.pname + ".desktop";
-        value =
-          if pkg ? desktopItem then {
-            # Application has a desktopItem entry. 
-            # Assume that it was made with makeDesktopEntry, which exposes a
-            # text attribute with the contents of the .desktop file
-            text = pkg.desktopItem.text;
-          } else {
-            # Application does *not* have a desktopItem entry. Try to find a
-            # matching .desktop name in /share/apaplications
-            source = (pkg + "/share/applications/" + pkg.pname + ".desktop");
-          };
-      })
-    autostartPrograms);
+  # Start these apps on login
+  xdg.autostart = {
+    enable = true;
+    entries = [
+      "${pkgs.signal-desktop}/share/applications/signal.desktop"
+    ];
+  };
 
   # Fix for Obsidian crashing under Wayland
   xdg.desktopEntries.obsidian = {
@@ -96,7 +83,4 @@ in {
     type = "Application";
     exec = "env WAYLAND_DISPLAY= obsidian --disable-gpu";
   };
-  nixpkgs.config.permittedInsecurePackages = [
-              "electron-39.8.10"
-  ];
 }

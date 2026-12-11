@@ -21,20 +21,19 @@
     system = "x86_64-linux";
     hostname = "nimlePC";
 
-    overlay-openldap = final: prev: {
-      openldap = prev.openldap.overrideAttrs (_: {
-        doCheck = false;
-      });
-    };
-
     pkgs = import nixpkgs {
       inherit system;
 
-      config.allowUnfree = true;
-
-      overlays = [
-        overlay-openldap
-      ];
+      config = {
+        allowUnfree = true;
+        # Rider 2026.2.4 has CVE-2026-111497 and CVE-2026-114938
+        # (https://github.com/NixOS/nixpkgs/issues/590447), fixed in
+        # 2026.3.0.2. The entry only matches this exact version, so it
+        # stops applying once nixpkgs updates Rider; remove it then.
+        permittedInsecurePackages = [
+          "rider-2026.2.4"
+        ];
+      };
     };
 
   in {
@@ -44,12 +43,7 @@
       };
 
       modules = [
-        ({ ... }: {
-          nixpkgs.overlays = [
-            overlay-openldap
-          ];
-        })
-
+        { nixpkgs.config.allowUnfree = true; }
         ./nixos/configuration.nix
       ];
     };
@@ -64,7 +58,7 @@
 
         modules = [
           ./home-manager/home.nix
-          inputs.nixvim.homeManagerModules.nixvim
+          inputs.nixvim.homeModules.nixvim
         ];
       };
   };
