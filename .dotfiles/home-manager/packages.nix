@@ -33,12 +33,12 @@
 
     # Jetbrains
     #jetbrains.idea-community
-    jetbrains.rust-rover
-    #jetbrains.clion
-    #jetbrains.goland
-    #jetbrains.datagrip
-    jetbrains.rider
-    jetbrains.webstorm
+    rust-rover
+    #clion
+    #goland
+    #datagrip
+    rider
+    webstorm
 
     # Tools
     bat

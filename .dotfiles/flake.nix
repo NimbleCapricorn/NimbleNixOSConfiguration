@@ -9,10 +9,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixvim = {
-      url = "github:nix-community/nixvim";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # No nixpkgs follows: nixvim is tested against its own pinned nixpkgs
+    # (https://nix-community.github.io/nixvim/user-guide/install.html#accessing-nixvim).
+    nixvim.url = "github:nix-community/nixvim";
   };
 
   outputs = { nixpkgs, home-manager, ... }@inputs:
