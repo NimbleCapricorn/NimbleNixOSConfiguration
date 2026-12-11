@@ -34,6 +34,7 @@
       };
 
       modules = [
+        { nixpkgs.config.allowUnfree = true; }
         ./nixos/configuration.nix
       ];
     };

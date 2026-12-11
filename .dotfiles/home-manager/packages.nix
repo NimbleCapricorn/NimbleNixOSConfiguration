@@ -96,7 +96,4 @@ in {
     type = "Application";
     exec = "env WAYLAND_DISPLAY= obsidian --disable-gpu";
   };
-  nixpkgs.config.permittedInsecurePackages = [
-              "electron-39.8.10"
-  ];
 }
