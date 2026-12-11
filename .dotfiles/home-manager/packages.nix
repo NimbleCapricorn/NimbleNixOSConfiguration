@@ -1,4 +1,4 @@
-{ pkgs, ... }: let
+{ pkgs, lib, ... }: let
   autostartPrograms = [ pkgs.signal-desktop ];
 in {
   home.packages = with pkgs; [
@@ -6,6 +6,7 @@ in {
     gimp
     inkscape
     mpv
+    love
     #jellyfin-mpv-shim
     obsidian
     evince
@@ -20,8 +21,8 @@ in {
     prismlauncher
     #path-of-building
     #wireshark
-    #openscad
-    #freecad
+    openscad
+    freecad
     koboldcpp
     zulip
     #ungoogled-chromium
@@ -59,7 +60,7 @@ in {
     #kicad-unstable
     #freecad
     #prowlarr
-    davinci-resolve
+    #davinci-resolve
   ];
 
   # Terminal
@@ -95,5 +96,7 @@ in {
     type = "Application";
     exec = "env WAYLAND_DISPLAY= obsidian --disable-gpu";
   };
-
+  nixpkgs.config.permittedInsecurePackages = [
+              "electron-39.8.10"
+  ];
 }

@@ -17,7 +17,7 @@
       gnome-weather
       gnome-text-editor
       gnome-console
-      gnome-photos
+      loupe
       gnome-tour
       gnome-connections
       pulseaudio

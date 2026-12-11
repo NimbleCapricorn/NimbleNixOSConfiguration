@@ -3,16 +3,15 @@ let
   name = "Nimble Capricorn";
 in
 {
-  programs.git = {
+  programs.git.settings = {
     enable = true;
     lfs.enable = true;
-    extraConfig = {
-      color.ui = true;
-      core.editor = "nvim";
-      credential.helper = "store";
-      push.autoSetupRemote = true;
+    color.ui = true;
+    core.editor = "nvim";
+    credential.helper = "store";
+    push.autoSetupRemote = true;
+    
+    user.name	= name;
+    user.email = email;
     };
-    userEmail = email;
-    userName = name;
-  };
 }

@@ -39,13 +39,9 @@
     shell = pkgs.zsh;
   };
 
-  nixpkgs.config = {
-    allowUnfree = true;
 
-    permittedInsecurePackages = [
-      "beekeeper-studio-5.2.12"
-    ];
-  };
+  
+
 
   programs = {
     dconf.enable = true;
@@ -96,5 +92,5 @@
 
   system.autoUpgrade.enable = true;
   system.autoUpgrade.allowReboot = false;
-  
+
 }

@@ -1,12 +1,16 @@
 # Shorthands for common Nix commands
 
+set export
+
+NIXPKGS_ALLOW_UNFREE := "1"
+
 default: deploy-all
 
 deploy:
   nixos-rebuild switch --impure --flake . --use-remote-sudo
 
 deploy-home:
-  home-manager switch --flake .#nimble
+    home-manager switch --impure  --flake .#nimble
 
 deploy-home-unsafe:
   export NIXPKGS_ALLOW_INSECURE=1 && home-manager switch --flake .#nimble --impure
