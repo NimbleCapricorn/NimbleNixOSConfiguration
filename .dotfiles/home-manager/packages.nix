@@ -41,6 +41,7 @@
     webstorm
 
     # Tools
+    claude-code
     bat
     ffmpeg
     zip
