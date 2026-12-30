@@ -5,6 +5,7 @@ in
 {
   imports = [
     ./dconf.nix
+    ./development.nix
     ./git.nix
     ./packages.nix
     ./sh.nix

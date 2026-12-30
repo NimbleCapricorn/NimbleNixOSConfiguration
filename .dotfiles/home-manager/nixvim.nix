@@ -56,9 +56,12 @@
 	  ruff.enable = true;
           rust_analyzer = {
             enable = true;
+            # Uses cargo and rustc from PATH (development.nix or a dev shell)
             installCargo = false;
             installRustc = false;
           };
+          # TypeScript 7's built-in language server (`tsc --lsp`)
+          tsc.enable = true;
           typos_lsp.enable = true;
 	  gopls.enable = true;
         };
